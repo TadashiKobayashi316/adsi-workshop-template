@@ -14,13 +14,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(BusinessException.class)
     public ResponseEntity<ErrorResponse> handleBusiness(BusinessException ex) {
-        HttpStatus status = switch (ex.getErrorCode()) {
-            case "FORBIDDEN" -> HttpStatus.FORBIDDEN;
-            case "NOT_FOUND" -> HttpStatus.NOT_FOUND;
-            case "LAST_ADMIN" -> HttpStatus.CONFLICT;
-            default -> HttpStatus.BAD_REQUEST;
-        };
-        return ResponseEntity.status(status)
+        return ResponseEntity.status(ex.getStatus())
                 .body(ErrorResponse.of(ex.getErrorCode(), ex.getMessage()));
     }
 
@@ -37,12 +31,6 @@ public class GlobalExceptionHandler {
                 .toList();
         return ResponseEntity.badRequest()
                 .body(ErrorResponse.withDetails("VALIDATION_ERROR", "入力内容に誤りがあります", details));
-    }
-
-    @ExceptionHandler(BusinessException.class)
-    public ResponseEntity<ErrorResponse> handleBusiness(BusinessException ex) {
-        return ResponseEntity.status(ex.getStatus())
-                .body(ErrorResponse.of(ex.getErrorCode(), ex.getMessage()));
     }
 
     @ExceptionHandler(Exception.class)
