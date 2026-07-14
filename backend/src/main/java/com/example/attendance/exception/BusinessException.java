@@ -13,6 +13,10 @@ public class BusinessException extends RuntimeException {
         this.status = status;
     }
 
+    public BusinessException(String errorCode, String message) {
+        this(errorCode, message, HttpStatus.BAD_REQUEST);
+    }
+
     public String getErrorCode() {
         return errorCode;
     }
