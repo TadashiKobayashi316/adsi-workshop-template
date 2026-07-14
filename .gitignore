@@ -1,0 +1,18 @@
+# Backend
+backend/build/
+backend/.gradle/
+backend/bin/
+
+# Frontend (covered by frontend/.gitignore)
+
+# IDE
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.local
