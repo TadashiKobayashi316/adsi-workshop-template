@@ -39,3 +39,28 @@ export interface WorkingTimeResponse {
   nightOvertimeMinutes: number;
   breakMinutes: number;
 }
+
+export interface DailyAttendanceRow {
+  date: string;
+  clockIn: string | null;
+  clockOut: string | null;
+  totalMinutes: number;
+  overtimeMinutes: number;
+  status: string;
+}
+
+export interface MonthlySummary {
+  totalWorkingDays: number;
+  presentDays: number;
+  leaveDays: number;
+  totalMinutes: number;
+  totalOvertimeMinutes: number;
+  totalNightOvertimeMinutes: number;
+}
+
+export interface MonthlyAttendanceResponse {
+  year: number;
+  month: number;
+  days: DailyAttendanceRow[];
+  summary: MonthlySummary;
+}
