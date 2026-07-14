@@ -16,3 +16,26 @@ export interface ErrorResponse {
   message: string;
   details?: { field: string; message: string }[];
 }
+
+export interface TimeRecord {
+  id: number;
+  employeeId: number;
+  clockType: 'CLOCK_IN' | 'CLOCK_OUT';
+  clockTime: string;
+  recordDate: string;
+  note?: string;
+}
+
+export interface DailyTimeRecordsResponse {
+  recordDate: string;
+  records: TimeRecord[];
+}
+
+export interface WorkingTimeResponse {
+  recordDate: string;
+  totalMinutes: number;
+  regularMinutes: number;
+  overtimeMinutes: number;
+  nightOvertimeMinutes: number;
+  breakMinutes: number;
+}
