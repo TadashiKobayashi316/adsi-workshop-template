@@ -4,6 +4,8 @@ export interface Employee {
   name: string;
   email: string;
   role: 'ADMIN' | 'EMPLOYEE';
+  active?: boolean;
+  version?: number;
 }
 
 export interface LoginResponse {
@@ -63,4 +65,62 @@ export interface MonthlyAttendanceResponse {
   month: number;
   days: DailyAttendanceRow[];
   summary: MonthlySummary;
+}
+
+export interface EmployeeListResponse {
+  employees: Employee[];
+  total: number;
+}
+
+export interface CreateEmployeeRequest {
+  employeeCode: string;
+  name: string;
+  email: string;
+  role: 'ADMIN' | 'EMPLOYEE';
+}
+
+export interface CreateEmployeeResponse extends Employee {
+  temporaryPassword: string;
+}
+
+export interface UpdateEmployeeRequest {
+  name: string;
+  email: string;
+  role: 'ADMIN' | 'EMPLOYEE';
+  version: number;
+}
+
+export interface ChangePasswordRequest {
+  currentPassword: string;
+  newPassword: string;
+}
+
+export interface TemporaryPasswordResponse {
+  temporaryPassword: string;
+}
+
+export interface TodayDashboardResponse {
+  date: string;
+  summary: { total: number; present: number; absent: number; onLeave: number };
+  employees: EmployeeAttendanceStatus[];
+}
+
+export interface EmployeeAttendanceStatus {
+  id: number;
+  name: string;
+  status: 'PRESENT' | 'ABSENT' | 'ON_LEAVE';
+  clockIn?: string;
+  leaveType?: string;
+}
+
+export interface LeaveSummaryResponse {
+  fiscalYear: number;
+  employees: EmployeeLeaveSummary[];
+}
+
+export interface EmployeeLeaveSummary {
+  id: number;
+  name: string;
+  paidLeave: { total: number; used: number; remaining: number };
+  specialLeave: { total: number; used: number; remaining: number };
 }
